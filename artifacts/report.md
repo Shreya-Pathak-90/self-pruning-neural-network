@@ -1,7 +1,8 @@
 # Self-Pruning Neural Network Report
 
-## Why the sparsity penalty works
-Each prunable layer multiplies its weight matrix by sigmoid(gate_scores). Because the gates are always in [0, 1], adding an L1-style penalty on the gate values pushes many gates toward 0. When a gate approaches 0, the corresponding weight contribution is effectively removed from the forward pass, so the model learns to keep only the most useful connections.
+## Short explanation
+
+The model uses sigmoid gates on every weight. I added an L1 penalty on those gates so the network is pushed to keep only the parts that really matter. That is what creates the pruning behavior during training.
 
 ## Results
 
@@ -13,7 +14,7 @@ Each prunable layer multiplies its weight matrix by sigmoid(gate_scores). Becaus
 
 Sparsity is measured as the percentage of gates below threshold 1.0e-02.
 
-The gate histogram below uses a representative sparse model (highest accuracy among runs with >= 50% sparsity when available). The distribution is saved at `artifacts/best_gate_distribution.png`.
+The histogram below uses the sparse run that was most useful to show the effect clearly.
 
 ## Gate Distribution
 
@@ -25,5 +26,5 @@ The gate histogram below uses a representative sparse model (highest accuracy am
 
 ## Notes
 
-Best run: lambda=0.00e+00, accuracy=26.13%, sparsity=0.00%.
-Representative sparse run: lambda=8.00e-04, accuracy=21.50%, sparsity=99.93%.
+Best run by accuracy: lambda=0.00e+00, accuracy=26.13%, sparsity=0.00%.
+Sparse representative run: lambda=8.00e-04, accuracy=21.50%, sparsity=99.93%.
